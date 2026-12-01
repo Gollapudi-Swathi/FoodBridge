@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" version="4.0">
+  <display-name>AdminService</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+  
+<servlet>
+    <servlet-name>AdminLoginServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.admin.controller.AdminLoginServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AdminLoginServlet</servlet-name>
+    <url-pattern>/adminLogin</url-pattern>
+</servlet-mapping>
+<filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>
+        com.foodbridge.admin.filter.CorsFilter
+    </filter-class>
+</filter>
+
+<filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+<servlet>
+    <servlet-name>AdminDashboardServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.admin.controller.AdminDashboardServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AdminDashboardServlet</servlet-name>
+    <url-pattern>/adminDashboard</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>ManageDonorsServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.admin.controller.ManageDonorsServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ManageDonorsServlet</servlet-name>
+    <url-pattern>/manageDonors</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>UpdateDonorStatusServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.admin.controller.UpdateDonorStatusServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateDonorStatusServlet</servlet-name>
+    <url-pattern>/updateDonorStatus</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>ManageNGOsServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.admin.controller.ManageNGOsServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ManageNGOsServlet</servlet-name>
+    <url-pattern>/manageNGOs</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>UpdateNGOStatusServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.admin.controller.UpdateNGOStatusServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateNGOStatusServlet</servlet-name>
+    <url-pattern>/updateNGOStatus</url-pattern>
+</servlet-mapping>
+
+  </web-app>

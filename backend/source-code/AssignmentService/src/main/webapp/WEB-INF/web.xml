@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" version="4.0">
+  <display-name>AssignmentService</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+  <servlet>
+    <servlet-name>AssignVolunteerServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.assignment.controller.AssignVolunteerServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AssignVolunteerServlet</servlet-name>
+    <url-pattern>/assignVolunteer</url-pattern>
+</servlet-mapping>
+<filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>
+        com.foodbridge.assignment.filter.CorsFilter
+    </filter-class>
+</filter>
+
+<filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+<servlet>
+    <servlet-name>AssignmentDetailsServlet</servlet-name>
+    <servlet-class>com.foodbridge.assignment.controller.AssignmentDetailsServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AssignmentDetailsServlet</servlet-name>
+    <url-pattern>/assignmentDetails</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>VolunteerAssignmentsServlet</servlet-name>
+    <servlet-class>com.foodbridge.assignment.controller.VolunteerAssignmentsServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>VolunteerAssignmentsServlet</servlet-name>
+    <url-pattern>/volunteerAssignments</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>UpdatePickupStatusServlet</servlet-name>
+    <servlet-class>com.foodbridge.assignment.controller.UpdatePickupStatusServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdatePickupStatusServlet</servlet-name>
+    <url-pattern>/updatePickupStatus</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>UpdateDistributionStatusServlet</servlet-name>
+    <servlet-class>com.foodbridge.assignment.controller.UpdateDistributionStatusServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateDistributionStatusServlet</servlet-name>
+    <url-pattern>/updateDistributionStatus</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>AssignmentStatsServlet</servlet-name>
+    <servlet-class>com.foodbridge.assignment.controller.AssignmentStatsServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AssignmentStatsServlet</servlet-name>
+    <url-pattern>/assignmentStats</url-pattern>
+</servlet-mapping>
+</web-app>

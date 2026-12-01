@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>DonationService</display-name>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+        <welcome-file>index.htm</welcome-file>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <servlet>
+        <servlet-name>AddDonationServlet</servlet-name>
+        <servlet-class>com.foodbridge.donation.controller.AddDonationServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddDonationServlet</servlet-name>
+        <url-pattern>/addDonation</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ViewDonationsServlet</servlet-name>
+        <servlet-class>com.foodbridge.donation.controller.ViewDonationsServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ViewDonationsServlet</servlet-name>
+        <url-pattern>/viewDonations</url-pattern>
+    </servlet-mapping>
+    <servlet>
+    <servlet-name>UpdateDonationServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.UpdateDonationServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateDonationServlet</servlet-name>
+    <url-pattern>/updateDonation</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>GetDonationDetailsServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.GetDonationDetailsServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>GetDonationDetailsServlet</servlet-name>
+    <url-pattern>/getDonationDetails</url-pattern>
+</servlet-mapping>
+<filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>
+        com.foodbridge.donation.filter.CorsFilter
+    </filter-class>
+</filter>
+
+<filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+
+<servlet>
+    <servlet-name>AvailableDonationsServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.AvailableDonationsServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AvailableDonationsServlet</servlet-name>
+    <url-pattern>/availableDonations</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+    <servlet-name>UpdateDonationStatusServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.UpdateDonationStatusServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateDonationStatusServlet</servlet-name>
+    <url-pattern>/updateDonationStatus</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>AcceptedDonationsServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.AcceptedDonationsServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AcceptedDonationsServlet</servlet-name>
+    <url-pattern>/acceptedDonations</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>DonationStatsServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.DonationStatsServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>DonationStatsServlet</servlet-name>
+    <url-pattern>/donationStats</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>CompleteDonationServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.donation.controller.CompleteDonationServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CompleteDonationServlet</servlet-name>
+    <url-pattern>/completeDonation</url-pattern>
+</servlet-mapping>
+</web-app>

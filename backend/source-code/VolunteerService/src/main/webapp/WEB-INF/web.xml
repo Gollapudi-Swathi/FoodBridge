@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" version="4.0">
+  <display-name>VolunteerService</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+  <servlet>
+    <servlet-name>VolunteerProfileServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.volunteer.controller.VolunteerProfileServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>VolunteerProfileServlet</servlet-name>
+    <url-pattern>/volunteerProfile</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>AvailableVolunteersServlet</servlet-name>
+    <servlet-class>
+        com.foodbridge.volunteer.controller.AvailableVolunteersServlet
+    </servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AvailableVolunteersServlet</servlet-name>
+    <url-pattern>/availableVolunteers</url-pattern>
+</servlet-mapping>
+
+<filter>
+    <filter-name>CorsFilter</filter-name>
+    <filter-class>
+        com.foodbridge.volunteer.filter.CorsFilter
+    </filter-class>
+</filter>
+
+<filter-mapping>
+    <filter-name>CorsFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+
+<servlet>
+    <servlet-name>UpdateAvailabilityServlet</servlet-name>
+    <servlet-class>com.foodbridge.volunteer.controller.UpdateAvailabilityServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateAvailabilityServlet</servlet-name>
+    <url-pattern>/updateAvailability</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>VolunteerDetailsServlet</servlet-name>
+    <servlet-class>com.foodbridge.volunteer.controller.VolunteerDetailsServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>VolunteerDetailsServlet</servlet-name>
+    <url-pattern>/volunteerDetails</url-pattern>
+</servlet-mapping>
+</web-app>

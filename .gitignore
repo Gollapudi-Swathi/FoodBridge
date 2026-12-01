@@ -1,0 +1,21 @@
+# Eclipse generated files
+**/build/
+**/bin/
+**/target/
+
+# Java compiled files
+*.class
+
+# Environment files
+.env
+.env.*
+
+# Private keys
+*.key
+*.p12
+*.pfx
+# Database backup containing personal information
+backend/FoodBridge_backup.sql
+
+# CA certificate
+backend/ca.pem

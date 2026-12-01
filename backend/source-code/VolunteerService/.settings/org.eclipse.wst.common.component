@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="VolunteerService">
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <dependent-module archiveName="jjwt-impl-0.12.6 (1).jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/Downloads/jjwt-impl-0.12.6 (1).jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="jjwt-api-0.12.6 (1).jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/Downloads/jjwt-api-0.12.6 (1).jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="mysql-connector-j-26.7.0.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/OneDrive/Desktop/mysql-connector-j-26.7.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="jjwt-jackson-0.12.6 (1).jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/Downloads/jjwt-jackson-0.12.6 (1).jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="jackson-annotations-2.17.2.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/Downloads/jackson-annotations-2.17.2.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="jackson-core-2.17.2.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/Downloads/jackson-core-2.17.2.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="jackson-databind-2.17.2.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/C:/Users/sukri/Downloads/jackson-databind-2.17.2.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <property name="context-root" value="VolunteerService"/>
+        <property name="java-output-path" value="/VolunteerService/build/classes"/>
+    </wb-module>
+</project-modules>
