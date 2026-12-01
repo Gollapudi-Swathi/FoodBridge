@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Dashboard | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">
+            Food<span>Bridge</span>
+        </h2>
+
+        <p class="sidebar-label">NGO MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="dashboard.html" class="selected">
+                    🏠 Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="available-donations.html">
+                    🍱 Available Donations
+                </a>
+            </li>
+
+            <li>
+                <a href="accepted-donations.html">
+                    ✓ Accepted Donations
+                </a>
+            </li>
+
+            <li>
+                <a href="assign-volunteer.html">
+                    👥 Assign Volunteers
+                </a>
+            </li>
+
+            <li>
+                <a href="distribution-tracking.html">
+                    📍 Distribution Tracking
+                </a>
+            </li>
+
+            <li>
+                <a href="my-profile.html">
+                    👤 My Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="../login.html">
+                    🚪 Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>NGO Dashboard</h1>
+                <p>Manage donations and coordinate food distribution.</p>
+            </div>
+
+            <div class="ngo-profile">
+                <div class="ngo-avatar">🏢</div>
+
+                <div>
+                    <h3 id="ngoName">NGO Name</h3>
+                    <span id="verificationStatus">Profile not completed</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="ngo-welcome-card">
+
+            <div>
+                <h2 id="welcomeMessage">Welcome!</h2>
+
+                <p>
+                    Together, we can reduce food waste and provide meals
+                    to people who need them.
+                </p>
+
+                <a href="available-donations.html" class="ngo-action-btn">
+                    View Available Donations
+                </a>
+            </div>
+
+            <div class="ngo-welcome-emoji">🤝</div>
+
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🍱</div>
+                <h3>Available Donations</h3>
+                <h2 id="availableCount">0</h2>
+                <p>Waiting for NGO acceptance</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <h3>Accepted Donations</h3>
+                <h2 id="acceptedCount">0</h2>
+                <p>Accepted by your NGO</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3>Assigned Volunteers</h3>
+                <h2 id="volunteerCount">0</h2>
+                <p>Volunteers assigned to tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎁</div>
+                <h3>Completed Distributions</h3>
+                <h2 id="completedCount">0</h2>
+                <p>Verified distributions</p>
+            </div>
+
+        </section>
+
+        <!-- Recent Donations -->
+        <section class="recent-donations">
+
+            <div class="ngo-section-header">
+
+                <div>
+                    <h2 class="section-title">Recent Donations</h2>
+                    <p>Recently submitted food donations.</p>
+                </div>
+
+                <a href="available-donations.html" class="ngo-view-all">
+                    View All →
+                </a>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>Food Name</th>
+                            <th>Quantity</th>
+                            <th>Donor</th>
+                            <th>Food Deadline</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentDonations">
+
+                        <tr>
+                            <td colspan="7">
+                                No donation records available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Volunteer Summary -->
+        <section class="ngo-bottom-grid">
+
+            <div class="ngo-info-card">
+
+                <h2>Volunteer Overview</h2>
+
+                <div class="ngo-overview-row">
+                    <span>Available Volunteers</span>
+                    <strong id="availableVolunteers">0</strong>
+                </div>
+
+                <div class="ngo-overview-row">
+                    <span>Assigned Volunteers</span>
+                    <strong id="assignedVolunteers">0</strong>
+                </div>
+
+                <div class="ngo-overview-row">
+                    <span>Busy Volunteers</span>
+                    <strong id="busyVolunteers">0</strong>
+                </div>
+
+                <a href="assign-volunteer.html" class="ngo-text-link">
+                    Manage Volunteers →
+                </a>
+
+            </div>
+
+            <div class="ngo-info-card">
+
+                <h2>Distribution Overview</h2>
+
+                <div class="ngo-overview-row">
+                    <span>Awaiting Pickup</span>
+                    <strong id="awaitingPickup">0</strong>
+                </div>
+
+                <div class="ngo-overview-row">
+                    <span>Food Picked Up</span>
+                    <strong id="foodPickedUp">0</strong>
+                </div>
+
+                <div class="ngo-overview-row">
+                    <span>Awaiting Verification</span>
+                    <strong id="awaitingVerification">0</strong>
+                </div>
+
+                <a href="distribution-tracking.html" class="ngo-text-link">
+                    Track Distribution →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>© 2026 FoodBridge. Reducing Food Waste, Spreading Hope.</p>
+        </footer>
+
+    </main>
+
+</div>
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

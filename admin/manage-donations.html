@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Donations | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="dashboard-logo">FoodBridge</div>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="manage-donors.html">Manage Donors</a></li>
+            <li><a href="manage-ngos.html">Manage NGOs</a></li>
+            <li><a href="manage-volunteers.html">Manage Volunteers</a></li>
+            <li><a href="manage-donations.html" class="selected">Manage Donations</a></li>
+            <li><a href="verification.html">NGO Verification</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h2>Manage Donations</h2>
+                <p>Monitor food donations across FoodBridge.</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats donation-management-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🍱</div>
+                <h3 id="totalDonations">8</h3>
+                <p>Total Donations</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h3 id="pendingDonations">2</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <h3 id="inProgressDonations">3</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3 id="completedDonations">2</h3>
+                <p>Completed</p>
+            </div>
+
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="admin-donation-filters">
+
+            <input
+                type="text"
+                id="donationSearch"
+                placeholder="Search donation ID, food, donor or city">
+
+            <select id="foodTypeFilter">
+                <option value="all">All Food Types</option>
+                <option value="cooked">Cooked Food</option>
+                <option value="vegetables">Vegetables</option>
+                <option value="fruits">Fruits</option>
+                <option value="bakery">Bakery</option>
+                <option value="groceries">Groceries</option>
+            </select>
+
+            <select id="donationStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="accepted">Accepted</option>
+                <option value="assigned">Assigned</option>
+                <option value="picked-up">Picked Up</option>
+                <option value="completed">Completed</option>
+                <option value="expired">Expired</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+        </section>
+
+        <!-- Donations Table -->
+        <section class="recent-donations admin-donation-table-section">
+
+            <div class="section-title">
+                <h3>All Food Donations</h3>
+            </div>
+
+            <div class="table-container">
+
+                <table id="adminDonationTable">
+
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>Food Name</th>
+                            <th>Food Type</th>
+                            <th>Donor</th>
+                            <th>Quantity</th>
+                            <th>City</th>
+                            <th>Safe Until</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr data-type="cooked" data-status="pending">
+                            <td>D201</td>
+                            <td>Rice Meals</td>
+                            <td>Cooked Food</td>
+                            <td>ABC Restaurant</td>
+                            <td>25 Plates</td>
+                            <td>Ongole</td>
+                            <td>02 Nov 2026, 06:00 PM</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="vegetables" data-status="accepted">
+                            <td>D202</td>
+                            <td>Fresh Vegetables</td>
+                            <td>Vegetables</td>
+                            <td>Green Mart</td>
+                            <td>15 Kg</td>
+                            <td>Vijayawada</td>
+                            <td>04 Nov 2026, 05:00 PM</td>
+                            <td><span class="status accepted">Accepted</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="bakery" data-status="assigned">
+                            <td>D203</td>
+                            <td>Bread Packets</td>
+                            <td>Bakery</td>
+                            <td>Sunrise Bakery</td>
+                            <td>30 Packets</td>
+                            <td>Guntur</td>
+                            <td>03 Nov 2026, 04:00 PM</td>
+                            <td><span class="status assigned">Assigned</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="fruits" data-status="picked-up">
+                            <td>D204</td>
+                            <td>Fresh Fruits</td>
+                            <td>Fruits</td>
+                            <td>Fresh Store</td>
+                            <td>10 Kg</td>
+                            <td>Kadapa</td>
+                            <td>05 Nov 2026, 03:00 PM</td>
+                            <td><span class="status picked-up">Picked Up</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="groceries" data-status="completed">
+                            <td>D205</td>
+                            <td>Rice Bags</td>
+                            <td>Groceries</td>
+                            <td>Daily Needs Store</td>
+                            <td>50 Kg</td>
+                            <td>Nellore</td>
+                            <td>10 Nov 2026, 06:00 PM</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="cooked" data-status="completed">
+                            <td>D206</td>
+                            <td>Vegetable Curry</td>
+                            <td>Cooked Food</td>
+                            <td>Hotel Annapurna</td>
+                            <td>10 Kg</td>
+                            <td>Ongole</td>
+                            <td>02 Nov 2026, 05:00 PM</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="fruits" data-status="expired">
+                            <td>D207</td>
+                            <td>Bananas</td>
+                            <td>Fruits</td>
+                            <td>Fruit Market</td>
+                            <td>12 Kg</td>
+                            <td>Prakasam</td>
+                            <td>01 Nov 2026, 05:00 PM</td>
+                            <td><span class="status expired">Expired</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                        <tr data-type="vegetables" data-status="cancelled">
+                            <td>D208</td>
+                            <td>Tomatoes</td>
+                            <td>Vegetables</td>
+                            <td>Local Farm</td>
+                            <td>20 Kg</td>
+                            <td>Guntur</td>
+                            <td>06 Nov 2026, 05:00 PM</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                            <td><button class="donation-view-btn">View</button></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p id="noDonations" class="empty-message">
+                    No donations found.
+                </p>
+
+            </div>
+        </section>
+
+        <div class="admin-donation-note">
+            <strong>Food safety reminder:</strong>
+            Always check preparation time, storage conditions, packaging
+            and safe-consumption deadline before coordinating collection.
+            A deadline alone does not guarantee that food is safe.
+        </div>
+
+    </main>
+</div>
+
+<script src="../js/manage-donations.js"></script>
+
+</body>
+</html>

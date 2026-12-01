@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">Food<span>Bridge</span></h2>
+
+        <p class="sidebar-label">DONOR MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="add-donation.html">➕ Add Food Donation</a></li>
+            <li><a href="my-donations.html">🍱 My Donations</a></li>
+            <li><a href="my-profile.html" class="selected">👤 My Profile</a></li>
+            <li><a href="../login.html">🚪 Logout</a></li>
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal and contact information.</p>
+            </div>
+        </header>
+
+
+        <!-- Profile Overview -->
+        <section class="profile-overview">
+
+            <div class="profile-avatar">👤</div>
+
+            <div class="profile-overview-info">
+                <h2>Swathi Donor</h2>
+                <p>Food Donor</p>
+                <span class="profile-badge">Active Account</span>
+            </div>
+
+        </section>
+
+
+        <!-- Profile Form -->
+        <section class="profile-form-card">
+
+            <div class="profile-heading">
+                <h2>Personal Information</h2>
+                <p>Update your registered details below.</p>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="profile-form-grid">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               value="Swathi Donor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               value="swathi@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone"
+                               value="9876543210"
+                               pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donorType">Donor Type</label>
+                        <select id="donorType" required>
+                            <option value="Individual">Individual</option>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Marriage Hall">Marriage Hall</option>
+                            <option value="Supermarket">Supermarket</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="organization">Organization Name</label>
+                        <input type="text" id="organization"
+                               placeholder="Enter organization name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address"
+                               value="Main Street" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city"
+                               value="Ongole" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pincode">PIN Code</label>
+                        <input type="text" id="pincode"
+                               value="523001"
+                               pattern="[0-9]{6}" maxlength="6" required>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-heading password-heading">
+                    <h2>Change Password</h2>
+                    <p>Leave these fields empty if you don't want to change your password.</p>
+                </div>
+
+                <div class="profile-form-grid">
+
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword"
+                               placeholder="Enter new password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm new password">
+                    </div>
+
+                </div>
+
+
+                <div class="profile-buttons">
+                    <button type="reset" class="cancel-btn">Reset</button>
+                    <button type="submit" class="submit-donation-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/my-profile.js"></script>
+
+</body>
+</html>

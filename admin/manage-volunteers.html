@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Volunteers | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="dashboard-logo">FoodBridge</div>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="manage-donors.html">Manage Donors</a></li>
+            <li><a href="manage-ngos.html">Manage NGOs</a></li>
+            <li><a href="manage-volunteers.html" class="selected">Manage Volunteers</a></li>
+            <li><a href="manage-donations.html">Manage Donations</a></li>
+            <li><a href="verification.html">NGO Verification</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="../login.html" id="logoutLink">Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h2>Manage Volunteers</h2>
+                <p>View and manage registered volunteer accounts.</p>
+            </div>
+
+            <div class="admin-profile">
+                <span id="adminName">Administrator</span>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats volunteer-management-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🙋</div>
+                <h3 id="totalVolunteers">0</h3>
+                <p>Total Volunteers</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🟢</div>
+                <h3 id="activeVolunteers">0</h3>
+                <p>Active Accounts</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔴</div>
+                <h3 id="inactiveVolunteers">0</h3>
+                <p>Inactive Accounts</p>
+            </div>
+
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="volunteer-filter-section">
+
+            <div class="volunteer-search">
+                <input
+                    type="text"
+                    id="volunteerSearch"
+                    placeholder="Search by name, email or phone">
+            </div>
+
+            <select id="accountFilter">
+                <option value="all">All Account Status</option>
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+            </select>
+
+        </section>
+
+        <!-- Volunteers Table -->
+        <section class="recent-donations volunteer-table-section">
+
+            <div class="section-title">
+                <h3>Registered Volunteers</h3>
+            </div>
+
+            <div class="table-container">
+
+                <table id="volunteerTable">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Volunteer Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registered Date</th>
+                            <th>Account Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="volunteerTableBody">
+                        <tr>
+                            <td colspan="7">Loading volunteers...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+                <p id="noVolunteers" class="empty-message" style="display:none;">
+                    No volunteers found.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/manage-volunteers.js"></script>
+
+</body>
+</html>

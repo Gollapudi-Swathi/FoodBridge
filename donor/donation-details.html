@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donation Details | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">
+            Food<span>Bridge</span>
+        </h2>
+
+        <p class="sidebar-label">DONOR MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+            <li><a href="add-donation.html">➕ Add Food Donation</a></li>
+            <li><a href="my-donations.html">🍱 My Donations</a></li>
+            <li><a href="my-donations.html">📋 Donation History</a></li>
+            <li><a href="#">👤 My Profile</a></li>
+            <li><a href="#" id="logoutButton">🚪 Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Donation Details</h1>
+                <p>View your donation information and distribution progress.</p>
+            </div>
+
+            <a href="my-donations.html" class="back-btn">
+                ← Back to Donations
+            </a>
+
+        </header>
+
+
+        <!-- Loading and Error Messages -->
+        <p id="loadingMessage">Loading donation details...</p>
+        <p id="pageMessage" style="display:none;"></p>
+
+
+        <!-- Donation Details Content -->
+        <div id="donationContent" style="display:none;">
+
+            <!-- Donation Overview -->
+            <section class="details-card">
+
+                <div class="details-top">
+
+                    <div>
+                        <p class="details-label">DONATION ID</p>
+                        <h2 id="donationId">--</h2>
+                    </div>
+
+                    <span class="status" id="donationStatus">--</span>
+
+                </div>
+
+                <div class="details-food">
+
+                    <div class="food-icon">🍱</div>
+
+                    <div>
+                        <h2 id="overviewFoodName">--</h2>
+                        <p id="overviewFoodType">--</p>
+                    </div>
+
+                </div>
+
+                <div class="details-info-grid">
+
+                    <div>
+                        <span>Quantity</span>
+                        <strong id="overviewQuantity">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Submitted Date</span>
+                        <strong id="submittedDate">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Food Category</span>
+                        <strong id="overviewFoodCategory">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Current Status</span>
+                        <strong id="currentStatus">--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Donation Progress -->
+            <section class="details-card">
+
+                <div class="details-section-heading">
+                    <h2>Donation Progress</h2>
+                    <p>Follow the journey of your food donation.</p>
+                </div>
+
+                <div class="progress-timeline" id="progressTimeline">
+
+                    <div class="timeline-item" data-status="PENDING">
+                        <div class="timeline-circle">1</div>
+
+                        <div class="timeline-content">
+                            <h3>Donation Submitted</h3>
+                            <p>Your food donation has been submitted.</p>
+                            <small id="progressSubmittedDate">--</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-status="AVAILABLE">
+                        <div class="timeline-circle">2</div>
+
+                        <div class="timeline-content">
+                            <h3>NGO Acceptance</h3>
+                            <p>Waiting for a verified NGO to review your donation.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-status="ASSIGNED">
+                        <div class="timeline-circle">3</div>
+
+                        <div class="timeline-content">
+                            <h3>Volunteer Assignment</h3>
+                            <p>A volunteer will be assigned after NGO acceptance.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-status="PICKED_UP">
+                        <div class="timeline-circle">4</div>
+
+                        <div class="timeline-content">
+                            <h3>Food Pickup</h3>
+                            <p>The assigned volunteer will collect the food.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-status="DISTRIBUTED">
+                        <div class="timeline-circle">5</div>
+
+                        <div class="timeline-content">
+                            <h3>Food Distribution</h3>
+                            <p>The collected food will be distributed to people in need.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-status="COMPLETED">
+                        <div class="timeline-circle">6</div>
+
+                        <div class="timeline-content">
+                            <h3>Donation Completed</h3>
+                            <p>The NGO will verify the distribution details.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Food Information -->
+            <section class="details-card">
+
+                <div class="details-section-heading">
+                    <h2>Food Information</h2>
+                </div>
+
+                <div class="details-info-grid">
+
+                    <div>
+                        <span>Food Name</span>
+                        <strong id="foodName">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Food Type</span>
+                        <strong id="foodType">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Preparation Time</span>
+                        <strong id="preparedAt">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Safe-Consumption Deadline</span>
+                        <strong id="safeUntil">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Storage Method</span>
+                        <strong id="storageType">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Packaging</span>
+                        <strong id="packagingStatus">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Description</span>
+                        <strong id="description">--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Pickup Information -->
+            <section class="details-card">
+
+                <div class="details-section-heading">
+                    <h2>Pickup Information</h2>
+                </div>
+
+                <div class="details-info-grid">
+
+                    <div>
+                        <span>Pickup Address</span>
+                        <strong id="pickupAddress">--</strong>
+                    </div>
+
+                    <div>
+                        <span>City</span>
+                        <strong id="pickupCity">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Pincode</span>
+                        <strong id="pickupPincode">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Pickup Available From</span>
+                        <strong id="availableFrom">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Pickup Available Until</span>
+                        <strong id="availableUntil">--</strong>
+                    </div>
+
+                    <div>
+                        <span>Pickup Instructions</span>
+                        <strong id="pickupInstructions">--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- NGO and Volunteer Information -->
+            <section class="details-card">
+
+                <div class="details-section-heading">
+                    <h2>NGO & Volunteer Information</h2>
+                </div>
+
+                <div class="details-info-grid">
+
+                    <div>
+                        <span>Assigned NGO</span>
+                        <strong id="ngoName">Not Assigned Yet</strong>
+                    </div>
+
+                    <div>
+                        <span>Volunteer Name</span>
+                        <strong id="volunteerName">Not Assigned Yet</strong>
+                    </div>
+
+                    <div>
+                        <span>Pickup Status</span>
+                        <strong id="pickupStatus">Waiting for Assignment</strong>
+                    </div>
+
+                    <div>
+                        <span>Distribution Status</span>
+                        <strong id="distributionStatus">Not Started</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Distribution Summary -->
+            <section class="details-card">
+
+                <div class="details-section-heading">
+                    <h2>Distribution Summary</h2>
+                    <p>Final distribution details will appear here after verification.</p>
+                </div>
+
+                <div class="distribution-summary">
+
+                    <div>
+                        <span>Collected Quantity</span>
+                        <h2 id="collectedQuantity">--</h2>
+                    </div>
+
+                    <div>
+                        <span>Distributed Quantity</span>
+                        <h2 id="distributedQuantity">--</h2>
+                    </div>
+
+                    <div>
+                        <span>Remaining Quantity</span>
+                        <h2 id="remainingQuantity">--</h2>
+                    </div>
+
+                </div>
+
+                <p class="verification-note">
+                    Distribution details will be updated after the volunteer
+                    submits the report and the NGO verifies it.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/donation-details.js"></script>
+
+</body>
+</html>

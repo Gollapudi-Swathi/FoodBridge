@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            Food<span>Bridge</span>
+        </div>
+
+        <p class="sidebar-label">VOLUNTEER MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="my-assignments.html">My Assignments</a></li>
+            <li><a href="task-details.html">Task Details</a></li>
+            <li><a href="distribution.html">Distribution Report</a></li>
+            <li><a href="my-profile.html" class="selected">My Profile</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h2>My Profile</h2>
+                <p>View and manage your volunteer information.</p>
+            </div>
+
+            <div class="donor-profile">
+                <span id="profileInitials">V</span>
+                <div>
+                    <strong id="headerName">Volunteer</strong>
+                    <small>Volunteer</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="volunteer-profile-overview">
+
+            <div class="volunteer-profile-avatar" id="profileAvatar">
+                V
+            </div>
+
+            <div class="volunteer-profile-info">
+                <h2 id="displayName">Volunteer</h2>
+                <p>FoodBridge Volunteer</p>
+
+                <span class="volunteer-active-badge" id="profileStatus">
+                    ● Profile Loading
+                </span>
+            </div>
+
+        </section>
+
+        <section class="volunteer-profile-container">
+
+            <div class="volunteer-profile-heading">
+                <h2>Personal Information</h2>
+                <p>Update your personal and volunteering details.</p>
+            </div>
+
+            <form id="volunteerProfileForm">
+
+                <!-- Personal Details -->
+                <div class="donation-form-section">
+
+                    <h3>1. Personal Details</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName"
+                                   placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email"
+       placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone"
+                                   placeholder="Enter 10-digit phone number"
+                                   maxlength="10" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth</label>
+                            <input type="date" id="dateOfBirth">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="donation-form-section">
+
+                    <h3>2. Address Details</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group full-width">
+                            <label for="address">Address</label>
+                            <textarea id="address" rows="3"
+                                      placeholder="Enter your address"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city"
+                                   placeholder="Enter your city" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state"
+                                   placeholder="Enter your state" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode"
+                                   maxlength="6"
+                                   placeholder="Enter pincode" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceArea">Preferred Service Area</label>
+                            <input type="text" id="serviceArea"
+                                   placeholder="Enter service area" required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Volunteering -->
+                <div class="donation-form-section">
+
+                    <h3>3. Volunteering Details</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+                            <label for="skills">Volunteering Skills</label>
+                            <select id="skills" required>
+                                <option value="">Select Skill</option>
+                                <option value="Food Collection">Food Collection</option>
+                                <option value="Food Distribution">Food Distribution</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Packing">Food Packing</option>
+                                <option value="All">All Activities</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="availability">Availability</label>
+                            <select id="availability" required>
+                                <option value="AVAILABLE">Available</option>
+                                <option value="UNAVAILABLE">Unavailable</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="volunteerDays">Preferred Days</label>
+                            <select id="volunteerDays" required>
+                                <option value="">Select Days</option>
+                                <option value="Weekdays">Weekdays</option>
+                                <option value="Weekends">Weekends</option>
+                                <option value="Both">Both</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Volunteering Experience</label>
+                            <select id="experience">
+                                <option value="">Select Experience</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="1-2 Years">1-2 Years</option>
+                                <option value="3-5 Years">3-5 Years</option>
+                                <option value="5+ Years">5+ Years</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="donation-form-section">
+
+                    <h3>4. Account Information</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword"
+                                   placeholder="Enter new password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword"
+                                   placeholder="Confirm new password">
+                        </div>
+
+                    </div>
+
+                    <small>
+                        Leave both password fields empty if you do not want to
+                        change your password.
+                    </small>
+
+                </div>
+
+                <div class="donation-form-buttons">
+
+                    <button type="reset" class="cancel-btn">Reset</button>
+
+                    <button type="submit" class="submit-donation-btn">
+                        Save Profile
+                    </button>
+
+                </div>
+
+                <p id="profileMessage" class="profile-message"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/volunteer-profile.js"></script>
+
+</body>
+</html>

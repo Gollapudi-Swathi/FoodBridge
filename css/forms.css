@@ -1,0 +1,925 @@
+
+/* Registration Page */
+
+.register-section {
+    background-color: #f8f7ef;
+    padding: 55px 20px 70px;
+}
+
+.register-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #00000010;
+}
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.register-heading h1 {
+    font-size: 34px;
+    color: #245b3c;
+    margin-bottom: 12px;
+}
+
+.register-heading p:last-child {
+    color: #68756b;
+    line-height: 1.7;
+}
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #34483a;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5ddd5;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background-color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #287447;
+    box-shadow: 0 0 0 3px #28744715;
+}
+
+.role-fields {
+    background-color: #f3f7f1;
+    padding: 22px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.role-fields[hidden] {
+    display: none;
+}
+
+.role-fields h3 {
+    color: #245b3c;
+    margin-bottom: 3px;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #58665b;
+    font-size: 14px;
+}
+
+.terms input {
+    width: 16px;
+    height: 16px;
+    accent-color: #245b3c;
+}
+
+.register-submit {
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #245b3c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-submit:hover {
+    background-color: #173e28;
+}
+
+.login-text {
+    text-align: center;
+    color: #68756b;
+    font-size: 14px;
+}
+
+.login-text a {
+    color: #287447;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .register-container {
+        padding: 25px 18px;
+    }
+
+    .register-heading h1 {
+        font-size: 27px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .register-section {
+        padding: 30px 12px;
+    }
+}
+
+/* Login Page */
+
+.login-section {
+    background-color: #f8f7ef;
+    padding: 65px 20px;
+}
+
+.login-container {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+/* Left Information Section */
+
+.login-info {
+    background-color: #245b3c;
+    color: white;
+    padding: 55px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-info .section-tag {
+    color: #e0a943;
+}
+
+.login-info h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.login-info p {
+    line-height: 1.8;
+    color: #e0e9e1;
+}
+
+.login-icon {
+    font-size: 85px;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.login-info h3 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Right Login Form */
+
+.login-form-container {
+    padding: 50px 40px;
+}
+
+.login-form-container h2 {
+    color: #245b3c;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.login-subtitle {
+    color: #68756b;
+    margin-bottom: 30px;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Password Show and Hide */
+
+.password-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d5ddd5;
+    border-radius: 6px;
+}
+
+.password-box input {
+    border: none;
+    flex: 1;
+}
+
+.password-box:focus-within {
+    border-color: #287447;
+    box-shadow: 0 0 0 3px #28744715;
+}
+
+.password-box button {
+    border: none;
+    background: transparent;
+    color: #287447;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Login Options */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #58665b;
+}
+
+.remember input {
+    accent-color: #245b3c;
+}
+
+.login-options a {
+    color: #287447;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+
+.login-submit {
+    background-color: #245b3c;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background-color: #173e28;
+}
+
+.register-link {
+    text-align: center;
+    color: #68756b;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #287447;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Responsive Login */
+
+@media (max-width: 750px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-info {
+        padding: 35px 25px;
+    }
+
+    .login-info h1 {
+        font-size: 27px;
+    }
+
+    .login-icon {
+        margin: 15px 0;
+    }
+
+    .login-form-container {
+        padding: 35px 25px;
+    }
+
+}
+
+/* Forgot Password Page */
+
+.forgot-section {
+    background-color: #f8f7ef;
+    min-height: 75vh;
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.forgot-container {
+    background-color: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.forgot-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.forgot-container h1 {
+    color: #245b3c;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.forgot-description {
+    color: #68756b;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+#forgotForm {
+    text-align: left;
+}
+
+.forgot-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: #245b3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.forgot-submit:hover {
+    background-color: #173e28;
+}
+
+.back-login {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #68756b;
+}
+
+.back-login a {
+    color: #287447;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-login a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+
+    .forgot-container {
+        padding: 35px 22px;
+    }
+
+    .forgot-container h1 {
+        font-size: 23px;
+    }
+
+}
+
+/* About Us Page */
+
+.about-hero {
+    min-height: 390px;
+    background: linear-gradient(120deg, #173e28, #39734c);
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+}
+
+.about-hero-content {
+    max-width: 700px;
+    color: white;
+}
+
+.about-tag {
+    color: #d49b38;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.about-hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-hero h1 span {
+    color: #f0c36b;
+}
+
+.about-hero-content > p:not(.about-tag) {
+    max-width: 600px;
+    line-height: 1.8;
+    color: #edf3ed;
+    margin-bottom: 28px;
+}
+
+.about-button {
+    display: inline-block;
+    background-color: #e7b451;
+    color: #173e28;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.about-button:hover {
+    background-color: #f5cb78;
+}
+
+
+/* Our Story */
+
+.about-story {
+    padding: 75px 8%;
+    background-color: #ffffff;
+}
+
+.about-story-content {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 55px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.story-image {
+    min-height: 300px;
+    background-color: #e8f1e7;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.story-emoji {
+    font-size: 100px;
+}
+
+.story-image p {
+    color: #245b3c;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.story-text h2 {
+    color: #245b3c;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.story-text p:not(.about-tag) {
+    color: #667268;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+
+/* Section Headings */
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.section-heading h2 {
+    color: #245b3c;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:not(.about-tag) {
+    color: #68756b;
+    line-height: 1.7;
+}
+
+
+/* Mission and Vision */
+
+.mission-section {
+    padding: 75px 8%;
+    background-color: #f8f7ef;
+}
+
+.mission-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.mission-card {
+    background-color: white;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000009;
+}
+
+.mission-icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.mission-card h3 {
+    color: #245b3c;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: #68756b;
+    line-height: 1.7;
+}
+
+
+/* Process Cards */
+
+.about-process {
+    padding: 75px 8%;
+    background-color: white;
+}
+
+.process-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.process-card {
+    background-color: #f8f7ef;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.process-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.process-card h3 {
+    color: #245b3c;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: #68756b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* Call To Action */
+
+.about-cta {
+    background-color: #245b3c;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.about-cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-cta p {
+    color: #e0e9e1;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+
+/* Responsive About Page */
+
+@media (max-width: 850px) {
+
+    .mission-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .process-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-story-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .about-hero h1 {
+        font-size: 32px;
+    }
+
+    .mission-cards,
+    .process-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .about-cta h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* Contact Page */
+
+/* Hero Section */
+
+.contact-hero {
+    background-color: #245b3c;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.contact-tag {
+    color: #e7b451;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.contact-hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.contact-hero > p:last-child {
+    color: #e0e9e1;
+    line-height: 1.7;
+}
+
+
+/* Main Contact Section */
+
+.contact-section {
+    background-color: #f8f7ef;
+    padding: 70px 6%;
+}
+
+.contact-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 35px;
+    align-items: start;
+}
+
+
+/* Contact Information */
+
+.contact-information {
+    background-color: #245b3c;
+    color: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+}
+
+.contact-information h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.contact-intro {
+    color: #e0e9e1;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    background-color: #ffffff20;
+    min-width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 23px;
+}
+
+.contact-item h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: #e0e9e1;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-note {
+    border-top: 1px solid #ffffff40;
+    padding-top: 25px;
+    margin-top: 35px;
+}
+
+.contact-note h3 {
+    color: #e7b451;
+    margin-bottom: 10px;
+}
+
+.contact-note p {
+    color: #e0e9e1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* Contact Form */
+
+.contact-form-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0000000b;
+}
+
+.contact-form-container h2 {
+    color: #245b3c;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.contact-form-description {
+    color: #68756b;
+    margin-bottom: 30px;
+}
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#contactForm .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+#contactForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#contactForm label {
+    color: #344b3a;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ddd5;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background-color: white;
+}
+
+#contactForm input:focus,
+#contactForm select:focus,
+#contactForm textarea:focus {
+    border-color: #287447;
+    box-shadow: 0 0 0 3px #28744715;
+}
+
+#contactForm textarea {
+    resize: vertical;
+}
+
+.contact-submit {
+    background-color: #245b3c;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-submit:hover {
+    background-color: #173e28;
+}
+
+
+/* Responsive Contact Page */
+
+@media (max-width: 850px) {
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .contact-hero h1 {
+        font-size: 29px;
+    }
+
+    .contact-form-container {
+        padding: 25px 20px;
+    }
+
+    #contactForm .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-information {
+        padding: 30px 22px;
+    }
+
+}

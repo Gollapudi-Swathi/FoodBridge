@@ -1,0 +1,145 @@
+
+body {
+    background-color: #f4f8f1;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px 15px;
+    color: #263b2b;
+}
+
+.form-container {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-header {
+    margin-bottom: 25px;
+}
+
+.form-header h1 {
+    color: #286b3c;
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: #68776b;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #286b3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+form h3 {
+    color: #286b3c;
+    background-color: #edf5e9;
+    padding: 12px;
+    border-left: 4px solid #4d965c;
+    border-radius: 5px;
+    margin-top: 30px;
+}
+
+form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd8ca;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #fcfdfb;
+}
+
+form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #4d965c;
+    box-shadow: 0 0 4px rgba(77, 150, 92, 0.3);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#updateButton {
+    background-color: #347c45;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#updateButton:hover {
+    background-color: #245d32;
+}
+
+.cancel-link {
+    text-decoration: none;
+    color: #555;
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.cancel-link:hover {
+    background-color: #f1f1f1;
+}
+
+.logout-button {
+    margin-top: 25px;
+    background-color: #a94442;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #843533;
+}
+
+@media (max-width: 600px) {
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions a,
+    .form-actions button {
+        text-align: center;
+    }
+}

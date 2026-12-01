@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge | Manage NGOs</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <div class="logo">FoodBridge</div>
+    <a href="#" id="logoutLink">Logout</a>
+</header>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <h3>Admin Panel</h3>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="manage-donors.html">Manage Donors</a>
+        <a href="manage-ngos.html" class="active">Manage NGOs</a>
+        <a href="manage-volunteers.html">Manage Volunteers</a>
+        <a href="manage-donations.html">Manage Donations</a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <h2>Manage NGOs</h2>
+        <p>View and manage registered NGO accounts.</p>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total NGOs</h3>
+                <p id="totalNGOs">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active NGOs</h3>
+                <p id="activeNGOs">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inactive NGOs</h3>
+                <p id="inactiveNGOs">0</p>
+            </div>
+
+        </div>
+
+        <div class="table-section">
+
+            <div class="table-header">
+                <input type="text"
+                       id="ngoSearch"
+                       placeholder="Search by name, email or phone">
+
+                <select id="ngoStatusFilter">
+                    <option value="ALL">All NGOs</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                </select>
+            </div>
+
+            <p id="loadingMessage">Loading NGOs...</p>
+            <p id="errorMessage" style="display:none;"></p>
+            <p id="noNGOs" style="display:none;">No NGOs found.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NGO ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Registered Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ngoTableBody"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="../js/manage-ngos.js"></script>
+
+</body>
+</html>

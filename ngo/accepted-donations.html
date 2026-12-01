@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accepted Donations | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">Food<span>Bridge</span></h2>
+
+        <p class="sidebar-label">NGO MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+
+            <li><a href="available-donations.html">🍱 Available Donations</a></li>
+
+            <li>
+                <a href="accepted-donations.html" class="selected">
+                    ✓ Accepted Donations
+                </a>
+            </li>
+
+            <li><a href="assign-volunteer.html">👥 Assign Volunteers</a></li>
+
+            <li><a href="distribution-tracking.html">📍 Distribution Tracking</a></li>
+
+            <li><a href="my-profile.html">👤 My Profile</a></li>
+
+            <li><a href="../login.html">🚪 Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Accepted Donations</h1>
+                <p>Manage the food donations accepted by your NGO.</p>
+            </div>
+
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <h3>Total Accepted</h3>
+                <h2 id="totalAccepted">0</h2>
+                <p>Accepted donations</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h3>Awaiting Assignment</h3>
+                <h2 id="awaitingAssignment">0</h2>
+                <p>Volunteer not assigned</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3>Volunteer Assigned</h3>
+                <h2 id="volunteerAssigned">0</h2>
+                <p>Ready for pickup</p>
+            </div>
+
+        </section>
+
+
+        <!-- Filters -->
+        <section class="donation-filter-card">
+
+            <div class="donation-search">
+
+                <input type="search"
+                       id="searchAccepted"
+                       placeholder="Search by food name or donor ID...">
+
+            </div>
+
+            <div class="donation-filter">
+
+                <select id="assignmentFilter">
+
+                    <option value="all">All Assignments</option>
+
+                    <option value="Awaiting Assignment">
+                        Awaiting Assignment
+                    </option>
+
+                    <option value="Assigned">Assigned</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- Accepted Donations Table -->
+        <section class="recent-donations">
+
+            <div class="ngo-section-header">
+
+                <div>
+                    <h2 class="section-title">Accepted Food Donations</h2>
+
+                    <p>
+                        Review accepted donations and manage volunteer assignments.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table id="acceptedTable">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Food Name</th>
+                            <th>Quantity</th>
+                            <th>Donor</th>
+                            <th>Safe Until</th>
+                            <th>Volunteer</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="acceptedDonationRecords">
+                    </tbody>
+
+                </table>
+
+                <p id="loadingAccepted" class="empty-message">
+                    Loading accepted donations...
+                </p>
+
+                <p id="emptyAccepted" class="empty-message" hidden>
+                    No accepted donations found.
+                </p>
+
+                <p id="errorAccepted" class="empty-message" hidden>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Information Card -->
+        <section class="ngo-safety-card">
+
+            <div class="ngo-safety-icon">ℹ️</div>
+
+            <div>
+
+                <h3>Next Step: Volunteer Assignment</h3>
+
+                <p>
+                    Assign an available volunteer to each accepted donation.
+                    Consider the pickup location, volunteer service area,
+                    availability and food safety deadline before assigning.
+                    Ensure the volunteer can collect and distribute the food
+                    within the safe handling period.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <p>© 2026 FoodBridge. Reducing Food Waste, Spreading Hope.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/accepted-donations.js"></script>
+
+</body>
+</html>

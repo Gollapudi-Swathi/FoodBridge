@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Distribution Report | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            Food<span>Bridge</span>
+        </div>
+
+        <p class="sidebar-label">VOLUNTEER MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="my-assignments.html">My Assignments</a></li>
+            <li><a href="task-details.html">Task Details</a></li>
+            <li><a href="distribution.html" class="selected">Distribution Report</a></li>
+            <li><a href="my-profile.html">My Profile</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h2>Distribution Report</h2>
+                <p>Record food collection and distribution details.</p>
+            </div>
+
+            <!-- Dynamic Volunteer Profile -->
+            <div class="donor-profile">
+
+                <span id="volunteerInitials">V</span>
+
+                <div>
+                    <strong id="volunteerName">Loading...</strong>
+                    <small>Volunteer</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+
+            <div>
+                <h2>Every Meal Matters!</h2>
+
+                <p>
+                    Submit accurate details after distributing
+                    the donated food.
+                </p>
+            </div>
+
+            <div class="welcome-emoji">🍲</div>
+
+        </section>
+
+
+        <!-- Report Form Container -->
+        <section class="distribution-form-container">
+
+            <div class="distribution-heading">
+
+                <h2>Submit Distribution Details</h2>
+
+                <p>
+                    Enter the information for your assigned donation.
+                </p>
+
+            </div>
+
+
+            <!-- Report Form -->
+            <form id="distributionForm" enctype="multipart/form-data">
+
+
+                <!-- 1. Assignment Information -->
+                <div class="donation-form-section">
+
+                    <h3>1. Assignment Information</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+
+                            <label for="assignmentId">
+                                Assignment ID
+                            </label>
+
+                            <select id="assignmentId" required>
+
+                                <option value="">
+                                    Select Assignment
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="foodName">
+                                Food Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="foodName"
+                                placeholder="Food name will load automatically"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="assignedQuantity">
+                                Assigned Quantity
+                            </label>
+
+                            <input
+                                type="text"
+                                id="assignedQuantity"
+                                placeholder="Quantity will load automatically"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 2. Collection Details -->
+                <div class="donation-form-section">
+
+                    <h3>2. Food Collection Details</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+
+                            <label for="collectedQuantity">
+                                Collected Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="collectedQuantity"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Enter quantity"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="collectionDate">
+                                Collection Date & Time
+                            </label>
+
+                            <input
+                                type="datetime-local"
+                                id="collectionDate"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 3. Distribution Details -->
+                <div class="donation-form-section">
+
+                    <h3>3. Food Distribution Details</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+
+                            <label for="distributedQuantity">
+                                Distributed Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="distributedQuantity"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter quantity"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="remainingQuantity">
+                                Remaining Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="remainingQuantity"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="distributionDate">
+                                Distribution Date & Time
+                            </label>
+
+                            <input
+                                type="datetime-local"
+                                id="distributionDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="distributionLocation">
+                                Distribution Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="distributionLocation"
+                                placeholder="Enter distribution location"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="distributionRemarks">
+                            Distribution Remarks
+                        </label>
+
+                        <textarea
+                            id="distributionRemarks"
+                            rows="4"
+                            placeholder="Describe the distribution process..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 4. Distribution Proof -->
+                <div class="donation-form-section">
+
+                    <h3>4. Distribution Proof</h3>
+
+                    <div class="form-group">
+
+                        <label for="proofFile">
+                            Upload Proof (Image or PDF)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="proofFile"
+                            accept="image/jpeg,image/png,image/webp,application/pdf"
+                        >
+
+                        <small>
+                            Upload suitable proof without exposing
+                            beneficiaries' personal information.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Safety Note -->
+                <div class="distribution-safety-note">
+
+                    <strong>Important:</strong>
+
+                    Enter the actual quantities collected and distributed.
+                    The remaining quantity is calculated automatically.
+
+                    Submit the report for NGO verification. Do not mark
+                    the donation as completed yourself.
+
+                </div>
+
+
+
+                <!-- Buttons -->
+                <div class="donation-form-buttons">
+
+                    <button
+                        type="reset"
+                        class="cancel-btn"
+                    >
+                        Clear Form
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="submit-donation-btn"
+                    >
+                        Submit Report
+                    </button>
+
+                </div>
+
+
+                <!-- Message -->
+                <p
+                    id="distributionMessage"
+                    class="distribution-message"
+                ></p>
+
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="../js/distribution.js"></script>
+
+</body>
+</html>

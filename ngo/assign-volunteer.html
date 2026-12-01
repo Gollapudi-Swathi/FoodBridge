@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assign Volunteers | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">Food<span>Bridge</span></h2>
+
+        <p class="sidebar-label">NGO MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li><a href="dashboard.html">🏠 Dashboard</a></li>
+
+            <li><a href="available-donations.html">🍱 Available Donations</a></li>
+
+            <li><a href="accepted-donations.html">✓ Accepted Donations</a></li>
+
+            <li>
+                <a href="assign-volunteer.html" class="selected">
+                    👥 Assign Volunteers
+                </a>
+            </li>
+
+            <li><a href="distribution-tracking.html">📍 Distribution Tracking</a></li>
+
+            <li><a href="my-profile.html">👤 My Profile</a></li>
+
+            <li><a href="../login.html">🚪 Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Assign Volunteers</h1>
+                <p>Choose volunteers for accepted food donations.</p>
+            </div>
+
+        </header>
+
+
+        <!-- Introduction -->
+        <section class="ngo-welcome-card">
+
+            <div>
+
+                <h2>Coordinate Food Collection</h2>
+
+                <p>
+                    Select a donation and assign an available volunteer
+                    who can collect and distribute the food on time.
+                </p>
+
+            </div>
+
+            <div class="welcome-emoji">🤝</div>
+
+        </section>
+
+
+        <!-- Assignment Form -->
+        <section class="donation-form-container">
+
+            <div class="donation-heading">
+
+                <h2>Create Volunteer Assignment</h2>
+
+                <p>
+                    Enter the donation details and select a volunteer.
+                </p>
+
+            </div>
+
+
+            <form id="assignmentForm">
+
+                <!-- 1. Donation Information -->
+                <div class="donation-form-section">
+
+                    <h3>1. Donation Information</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+
+                            <label for="donationId">
+                                Donation ID
+                            </label>
+
+                            <select
+                                id="donationId"
+                                name="donationId"
+                                required>
+
+                                <option value="">
+                                    Loading donations...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="foodName">Food Name</label>
+
+                            <input
+                                type="text"
+                                id="foodName"
+                                placeholder="Food name"
+                                readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="quantity">Quantity</label>
+
+                            <input
+                                type="text"
+                                id="quantity"
+                                placeholder="Quantity"
+                                readonly>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="safeUntil">Safe Until</label>
+
+                            <input
+                                type="text"
+                                id="safeUntil"
+                                placeholder="Food safety deadline"
+                                readonly>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 2. Pickup Information -->
+                <div class="donation-form-section">
+
+                    <h3>2. Pickup Information</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group full-width">
+
+                            <label for="pickupAddress">
+                                Pickup Address
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pickupAddress"
+                                name="pickupAddress"
+                                placeholder="Enter complete pickup address"
+                                maxlength="255"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="pickupDate">
+                                Pickup Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="pickupDate"
+                                name="pickupDate"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="pickupTime">
+                                Pickup Time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="pickupTime"
+                                name="pickupTime"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 3. Volunteer Selection -->
+                <div class="donation-form-section">
+
+                    <h3>3. Select Volunteer</h3>
+
+                    <div
+                        class="volunteer-list"
+                        id="volunteerList">
+
+                        <p id="volunteerMessage">
+                            Loading available volunteers...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 4. Additional Instructions -->
+                <div class="donation-form-section">
+
+                    <h3>4. Additional Instructions</h3>
+
+                    <div class="form-group">
+
+                        <label for="instructions">
+                            Instructions for Volunteer
+                        </label>
+
+                        <textarea
+                            id="instructions"
+                            name="instructions"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Enter pickup or distribution instructions..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Response Message -->
+                <div
+                    id="assignmentMessage"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="donation-form-buttons">
+
+                    <button
+                        type="reset"
+                        class="cancel-btn">
+
+                        Reset
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="submit-donation-btn">
+
+                        Assign Volunteer
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Recent Assignments -->
+        <section class="recent-donations">
+
+            <h2 class="section-title">
+                Recent Assignments
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Assignment ID</th>
+                            <th>Donation</th>
+                            <th>Volunteer</th>
+                            <th>Pickup Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="assignmentTableBody">
+
+                        <tr>
+                            <td colspan="5">
+                                No assignments loaded yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 FoodBridge. Reducing Food Waste, Spreading Hope.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="../js/assign-volunteer.js"></script>
+
+</body>
+</html>

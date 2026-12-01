@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Details | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            Food<span>Bridge</span>
+        </div>
+
+        <p class="sidebar-label">VOLUNTEER MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="my-assignments.html">My Assignments</a></li>
+            <li><a href="task-details.html" class="selected">Task Details</a></li>
+            <li><a href="distribution.html">Distribution Report</a></li>
+            <li><a href="my-profile.html">My Profile</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h2>Task Details</h2>
+                <p>View your assigned food collection task.</p>
+            </div>
+
+            <div class="donor-profile">
+
+                <span id="volunteerInitials">V</span>
+
+                <div>
+                    <strong id="volunteerName">Volunteer</strong>
+                    <small>Volunteer</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Task Heading -->
+        <section class="task-heading-card">
+
+            <div>
+
+                <p id="assignmentId">ASSIGNMENT ID: Loading...</p>
+
+                <h2 id="taskHeading">Loading task details...</h2>
+
+                <span id="taskStatus" class="status assigned">
+                    Loading
+                </span>
+
+            </div>
+
+            <div class="task-food-icon">🍱</div>
+
+        </section>
+
+
+        <!-- Task Information -->
+        <section class="task-details-grid">
+
+            <!-- Food Information -->
+            <div class="task-info-card">
+
+                <h3>🍽️ Food Information</h3>
+
+                <div class="task-detail-row">
+                    <span>Food Name</span>
+                    <strong id="foodName">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Food Type</span>
+                    <strong id="foodType">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Quantity</span>
+                    <strong id="foodQuantity">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Preparation Time</span>
+                    <strong id="preparedAt">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Safe-Consumption Deadline</span>
+                    <strong id="safeUntil">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Storage</span>
+                    <strong id="storageType">Not connected yet</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Donor Information -->
+            <div class="task-info-card">
+
+                <h3>🏪 Donor Information</h3>
+
+                <div class="task-detail-row">
+                    <span>Donor Name</span>
+                    <strong id="donorName">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Contact Person</span>
+                    <strong id="contactPerson">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Phone Number</span>
+                    <strong id="donorPhone">Not connected yet</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Pickup Address</span>
+                    <strong id="pickupAddress">Loading...</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Pickup Date</span>
+                    <strong id="pickupDate">Loading...</strong>
+                </div>
+
+                <div class="task-detail-row">
+                    <span>Pickup Time</span>
+                    <strong id="pickupTime">Loading...</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NGO Information -->
+        <section class="task-info-card task-full-card">
+
+            <h3>🏢 NGO Information</h3>
+
+            <div class="task-detail-row">
+                <span>NGO Name</span>
+                <strong id="ngoName">Not connected yet</strong>
+            </div>
+
+            <div class="task-detail-row">
+                <span>Distribution Location</span>
+                <strong id="distributionLocation">Not connected yet</strong>
+            </div>
+
+            <div class="task-detail-row">
+                <span>NGO Contact</span>
+                <strong id="ngoContact">Not connected yet</strong>
+            </div>
+
+        </section>
+
+
+        <!-- Pickup Instructions -->
+        <section class="task-info-card task-full-card">
+
+            <h3>📝 Pickup Instructions</h3>
+
+            <p class="task-instructions" id="pickupInstructions">
+                Loading instructions...
+            </p>
+
+        </section>
+
+
+        <!-- Food Safety Reminder -->
+        <section class="task-safety-card">
+
+            <h3>⚠️ Food Safety Reminder</h3>
+
+            <p>
+                Check the food condition, preparation time, storage,
+                packaging, and safe-consumption deadline before accepting
+                the food. Do not collect or distribute food that appears
+                unsafe or has passed its safe-consumption deadline.
+                Follow applicable food safety requirements.
+            </p>
+
+        </section>
+
+
+        <!-- Actions -->
+     
+<!-- Actions -->
+<section class="task-action-buttons">
+
+    <button type="button" id="confirmPickupBtn" class="task-start-btn">
+        Confirm Pickup
+    </button>
+
+    <button type="button" id="confirmDistributionBtn"
+            class="task-start-btn" disabled>
+        Confirm Distribution
+    </button>
+
+    <a href="my-assignments.html" class="task-back-btn">
+        Back to Assignments
+    </a>
+
+    <a href="distribution.html" class="task-start-btn">
+        Continue to Distribution Report
+    </a>
+
+</section>
+
+<p id="taskActionMessage"></p>
+
+    </main>
+
+</div>
+
+
+<script src="../js/task-details.js"></script>
+
+</body>
+</html>

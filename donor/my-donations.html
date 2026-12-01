@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Donations | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">FoodBridge</h2>
+
+        <p class="sidebar-label">DONOR MENU</p>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="add-donation.html">Add Donation</a>
+
+            <a href="my-donations.html" class="active">
+                My Donations
+            </a>
+
+            <a href="#">Donation History</a>
+
+            <a href="#">My Profile</a>
+
+            <a href="../login.html" class="logout">
+                Logout
+            </a>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>My Donations</h1>
+
+                <p>Track and manage your food donations.</p>
+            </div>
+
+            <a href="add-donation.html" class="primary-btn">
+                + Add New Donation
+            </a>
+
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Donations</h3>
+                <h2 id="totalDonations">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <h2 id="pendingDonations">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Accepted</h3>
+                <h2 id="acceptedDonations">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <h2 id="completedDonations">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Donation Records -->
+        <section class="table-section">
+
+            <div class="table-heading">
+
+                <h2>Donation Records</h2>
+
+                <!-- Status Filter -->
+                <select id="statusFilter">
+
+                    <option value="all">All Donations</option>
+
+                    <option value="PENDING">Pending</option>
+
+                    <option value="ACCEPTED">Accepted</option>
+
+                    <option value="ASSIGNED">Assigned</option>
+
+                    <option value="PICKED_UP">Picked Up</option>
+
+                    <option value="DISTRIBUTED">Distributed</option>
+
+                    <option value="COMPLETED">Completed</option>
+
+                    <option value="EXPIRED">Expired</option>
+
+                    <option value="CANCELLED">Cancelled</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Table -->
+            <div class="table-wrapper">
+
+                <table id="donationTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+
+                            <th>Food Name</th>
+
+                            <th>Quantity</th>
+
+                            <th>Submitted Date</th>
+
+                            <th>NGO</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- JavaScript will insert database records here -->
+                    <tbody id="donationRecords">
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- Empty Message -->
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No donations found.
+                </p>
+
+
+                <!-- Loading Message -->
+              <p id="loadingMessage" hidden>
+    Loading your donations...
+</p>
+
+
+                <!-- Error Message -->
+                <p id="errorMessage" hidden>
+                    Unable to load donations. Please try again.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="../js/my-donation.js"></script>
+
+</body>
+
+</html>

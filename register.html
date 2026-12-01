@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | FoodBridge</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <span>Food</span>Bridge
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <div class="register-heading">
+                <p class="section-tag">JOIN OUR COMMUNITY</p>
+
+                <h1>Create Your Account</h1>
+
+                <p>
+                    Become part of our mission to reduce food waste
+                    and help people in need.
+                </p>
+            </div>
+
+            <form id="registerForm"
+                  action="http://localhost:8080/UserService/register"
+                  method="post">
+
+                <!-- Role -->
+                <div class="form-group">
+                    <label for="role">Register As</label>
+
+                    <select id="role" name="role" required>
+                        <option value="">Select Your Role</option>
+                        <option value="DONOR">Food Donor</option>
+                        <option value="NGO">NGO</option>
+                        <option value="VOLUNTEER">Volunteer</option>
+                    </select>
+                </div>
+
+                <!-- Basic Details -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="Enter 10-digit phone number"
+                               pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address"
+                               placeholder="Enter your address" required>
+                    </div>
+
+                </div>
+
+                <!-- City, State and Pincode -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city"
+                               placeholder="Enter your city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state"
+                               placeholder="Enter your state">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="pincode">Pincode</label>
+                    <input type="text" id="pincode" name="pincode"
+                           placeholder="Enter 6-digit pincode"
+                           pattern="[0-9]{6}" maxlength="6" required>
+                </div>
+
+                <!-- Donor Fields -->
+                <div id="donorFields" class="role-fields" hidden>
+
+                    <h3>Donor Information</h3>
+
+                    <div class="form-group">
+                        <label for="donorType">Donor Type</label>
+
+                        <select id="donorType" name="donorType">
+                            <option value="">Select Donor Type</option>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Marriage Hall">Marriage Hall</option>
+                            <option value="Supermarket">Supermarket</option>
+                            <option value="Individual">Individual</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donorOrganization">Organization Name</label>
+                        <input type="text" id="donorOrganization"
+                               name="organizationName"
+                               placeholder="Enter organization name (if applicable)">
+                    </div>
+
+                </div>
+
+                <!-- NGO Fields -->
+                <div id="ngoFields" class="role-fields" hidden>
+
+                    <h3>NGO Information</h3>
+
+                    <div class="form-group">
+                        <label for="ngoName">NGO Organization Name</label>
+                        <input type="text" id="ngoName"
+                               name="organizationName"
+                               placeholder="Enter NGO name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registrationNumber">NGO Registration Number</label>
+                        <input type="text" id="registrationNumber"
+                               name="registrationNumber"
+                               placeholder="Enter registration number">
+                    </div>
+
+                </div>
+
+                <!-- Volunteer Fields -->
+                <div id="volunteerFields" class="role-fields" hidden>
+
+                    <h3>Volunteer Information</h3>
+
+                    <div class="form-group">
+                        <label for="serviceArea">Preferred Service Area</label>
+                        <input type="text" id="serviceArea"
+                               name="serviceArea"
+                               placeholder="Enter your preferred service area">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="availability">Availability</label>
+
+                        <select id="availability" name="availability">
+                            <option value="">Select Availability</option>
+                            <option value="Weekdays">Weekdays</option>
+                            <option value="Weekends">Weekends</option>
+                            <option value="Both">Both</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password"
+                               placeholder="Create password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                               name="confirmPassword"
+                               placeholder="Confirm password" required>
+                    </div>
+
+                </div>
+
+                <!-- Terms -->
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        I agree to the Terms and Conditions.
+                    </label>
+                </div>
+
+                <button type="submit" class="register-submit">
+                    Create Account
+                </button>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="login.html">Login here</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">FoodBridge</div>
+        <p>Connecting surplus food with those who need it.</p>
+        <p class="copyright">
+            &copy; 2026 FoodBridge. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>

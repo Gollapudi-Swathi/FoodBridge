@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NGO Profile | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">
+            Food<span>Bridge</span>
+        </h2>
+
+        <p class="sidebar-label">NGO MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="dashboard.html">🏠 Dashboard</a>
+            </li>
+
+            <li>
+                <a href="available-donations.html">🍱 Available Donations</a>
+            </li>
+
+            <li>
+                <a href="accepted-donations.html">✓ Accepted Donations</a>
+            </li>
+
+            <li>
+                <a href="assign-volunteer.html">👥 Assign Volunteers</a>
+            </li>
+
+            <li>
+                <a href="distribution-tracking.html">📍 Distribution Tracking</a>
+            </li>
+
+            <li>
+                <a href="my-profile.html" class="selected">👤 My Profile</a>
+            </li>
+
+            <li>
+                <a href="../login.html">🚪 Logout</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>My NGO Profile</h1>
+                <p>Manage your organization's information and contact details.</p>
+            </div>
+
+        </header>
+
+
+        <!-- NGO Profile Overview -->
+        <section class="ngo-profile-overview">
+
+            <div class="ngo-profile-avatar">
+                🏢
+            </div>
+
+            <div class="ngo-profile-heading">
+
+                <h2 id="ngoName">NGO Name</h2>
+
+                <p>Registered FoodBridge Organization</p>
+
+                <span class="ngo-verified-badge"
+                      id="ngoVerificationStatus">
+                    PENDING
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Verification Information -->
+        <section class="ngo-verification-info">
+
+            <div>
+
+                <h3>Organization Verification</h3>
+
+                <p id="verificationMessage">
+                    Complete your organization profile to begin verification.
+                </p>
+
+            </div>
+
+            <span class="ngo-verified-badge"
+                  id="verificationBadge">
+                PENDING
+            </span>
+
+        </section>
+
+
+        <!-- NGO Profile Form -->
+        <section class="donation-form-container">
+
+            <div class="donation-heading">
+
+                <h2>Organization Details</h2>
+
+                <p>Enter your NGO's registered information.</p>
+
+            </div>
+
+
+            <form id="ngoProfileForm">
+
+                <!-- Organization Information -->
+                <div class="donation-form-section">
+
+                    <h3>1. Organization Information</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+
+                            <label for="organizationName">
+                                Organization Name
+                            </label>
+
+                            <input type="text"
+                                   id="organizationName"
+                                   name="organizationName"
+                                   placeholder="Enter organization name"
+                                   minlength="3"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="registrationNumber">
+                                Registration Number
+                            </label>
+
+                            <input type="text"
+                                   id="registrationNumber"
+                                   name="registrationNumber"
+                                   placeholder="Enter registration number">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Contact Information -->
+                <div class="donation-form-section">
+
+                    <h3>2. Contact Information</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group">
+
+                            <label for="contactPerson">
+                                Contact Person
+                            </label>
+
+                            <input type="text"
+                                   id="contactPerson"
+                                   name="contactPerson"
+                                   placeholder="Enter contact person name"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="Enter 10-digit mobile number"
+                                   pattern="[6-9][0-9]{9}"
+                                   maxlength="10"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Organization Address -->
+                <div class="donation-form-section">
+
+                    <h3>3. Organization Address</h3>
+
+                    <div class="donation-grid">
+
+                        <div class="form-group full-width">
+
+                            <label for="address">
+                                Full Address
+                            </label>
+
+                            <textarea id="address"
+                                      name="address"
+                                      rows="3"
+                                      placeholder="Enter complete organization address"
+                                      required></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="city">City</label>
+
+                            <input type="text"
+                                   id="city"
+                                   name="city"
+                                   placeholder="Enter city"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="state">State</label>
+
+                            <input type="text"
+                                   id="state"
+                                   name="state"
+                                   placeholder="Enter state"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="pincode">Pincode</label>
+
+                            <input type="text"
+                                   id="pincode"
+                                   name="pincode"
+                                   placeholder="Enter 6-digit pincode"
+                                   pattern="[0-9]{6}"
+                                   maxlength="6"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="donation-form-buttons">
+
+                    <button type="reset" class="cancel-btn">
+                        Reset Changes
+                    </button>
+
+                    <button type="submit" class="submit-donation-btn">
+                        Save Profile
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 FoodBridge. Reducing Food Waste, Spreading Hope.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/ngo-profile.js"></script>
+
+</body>
+</html>

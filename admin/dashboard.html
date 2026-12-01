@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            Food<span>Bridge</span>
+        </div>
+
+        <p class="sidebar-label">ADMIN MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html" class="selected">Dashboard</a></li>
+            <li><a href="manage-donors.html">Manage Donors</a></li>
+            <li><a href="manage-ngos.html">Manage NGOs</a></li>
+            <li><a href="manage-volunteers.html">Manage Volunteers</a></li>
+            <li><a href="manage-donations.html">Manage Donations</a></li>
+            <li><a href="verification.html">NGO Verification</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="../login.html" id="logoutLink">Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Monitor and manage the FoodBridge platform.</p>
+            </div>
+
+            <div class="donor-profile">
+                <span>AD</span>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <small>Admin</small>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="admin-welcome-card">
+
+            <div>
+                <h2>Welcome to FoodBridge Administration!</h2>
+                <p>
+                    Manage food donations, support volunteers,
+                    verify NGOs, and help reduce food waste.
+                </p>
+            </div>
+
+            <div class="admin-welcome-icon">🌱</div>
+
+        </section>
+
+        <!-- User Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3 id="totalUsers">--</h3>
+                <p>Total Users</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏪</div>
+                <h3 id="totalDonors">--</h3>
+                <p>Total Donors</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🏢</div>
+                <h3 id="totalNGOs">--</h3>
+                <p>Registered NGOs</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🤝</div>
+                <h3 id="totalVolunteers">--</h3>
+                <p>Volunteers</p>
+            </div>
+
+        </section>
+
+        <!-- Donation Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🍱</div>
+                <h3 id="totalDonations">--</h3>
+                <p>Total Donations</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h3 id="pendingDonations">--</h3>
+                <p>Pending Donations</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <h3 id="inProgressDonations">--</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3 id="completedDonations">--</h3>
+                <p>Completed Donations</p>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="recent-donations">
+
+            <div class="section-title">
+                <h2>Quick Actions</h2>
+            </div>
+
+            <div class="admin-quick-actions">
+
+                <a href="manage-donors.html" class="admin-action-card">
+                    <span>👥</span>
+                    <h3>Manage Donors</h3>
+                    <p>View and manage donor accounts.</p>
+                </a>
+
+                <a href="manage-ngos.html" class="admin-action-card">
+                    <span>🏢</span>
+                    <h3>Manage NGOs</h3>
+                    <p>View registered NGO information.</p>
+                </a>
+
+                <a href="verification.html" class="admin-action-card">
+                    <span>🔍</span>
+                    <h3>Verify NGOs</h3>
+                    <p>Review NGO registration documents.</p>
+                </a>
+
+                <a href="manage-donations.html" class="admin-action-card">
+                    <span>🍱</span>
+                    <h3>Manage Donations</h3>
+                    <p>Monitor food donation activities.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-donations">
+
+            <div class="section-title">
+                <h2>Recent Platform Activity</h2>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Activity ID</th>
+                            <th>Activity</th>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentActivityBody">
+                        <tr>
+                            <td colspan="5">Loading activities...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="admin-footer">
+            <p>© 2026 FoodBridge | Admin Panel</p>
+            <p>Reducing Food Waste, Sharing Hope.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="dashboard-logo">
+                Food<span>Bridge</span>
+            </h2>
+
+            <p class="sidebar-label">DONOR MENU</p>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a href="dashboard.html" class="selected">
+                        🏠 Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="add-donation.html">
+                        ➕ Add Food Donation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my-donations.html">
+                        🍱 My Donations
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my-donations.html">
+                        📋 Donation History
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        👤 My Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" id="logoutLink">
+                        🚪 Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+
+            <!-- Top Header -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Donor Dashboard</h1>
+                    <p>Welcome back! Let's make a difference today.</p>
+                </div>
+
+                <div class="donor-profile">
+                    <span>👤</span>
+                    <div>
+                        <strong id="donorName">Donor</strong>
+                        <small>Food Contributor</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-card">
+
+                <div>
+                    <h2>Share Food, Spread Hope!</h2>
+
+                    <p>
+                        Your surplus food can bring happiness
+                        to someone in need. Make a donation today.
+                    </p>
+
+                    <a href="add-donation.html" class="add-donation-btn">
+                        + Add New Donation
+                    </a>
+                </div>
+
+                <div class="welcome-emoji">🍲</div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">🍱</div>
+                    <h3>Total Donations</h3>
+                    <h2 id="totalDonations">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <h3>Pending Donations</h3>
+                    <h2 id="pendingDonations">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🤝</div>
+                    <h3>Accepted Donations</h3>
+                    <h2 id="acceptedDonations">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3>Completed Donations</h3>
+                    <h2 id="completedDonations">0</h2>
+                </div>
+
+            </section>
+
+
+            <!-- Recent Donations -->
+            <section class="recent-donations">
+
+                <div class="section-title">
+
+                    <h2>Recent Donations</h2>
+
+                    <a href="my-donations.html">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Donation ID</th>
+                                <th>Food Name</th>
+                                <th>Quantity</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentDonationsBody">
+
+                            <!-- Donation records will be loaded from database -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+<script src="../js/donor-dashboard.js"></script>
+</body>
+</html>

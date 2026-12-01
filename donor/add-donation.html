@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Food Donation | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="dashboard-logo">
+                Food<span>Bridge</span>
+            </h2>
+
+            <p class="sidebar-label">DONOR MENU</p>
+
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a href="dashboard.html">🏠 Dashboard</a>
+                </li>
+
+                <li>
+                    <a href="add-donation.html" class="selected">
+                        ➕ Add Food Donation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my-donations.html">🍱 My Donations</a>
+                </li>
+
+                <li>
+                    <a href="my-donations.html">📋 Donation History</a>
+                </li>
+
+                <li>
+                    <a href="#">👤 My Profile</a>
+                </li>
+
+                <li>
+                    <a href="../login.html">🚪 Logout</a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Add Food Donation</h1>
+
+                    <p>
+                        Share your surplus food with people in need.
+                    </p>
+                </div>
+
+            </header>
+
+            <!-- Donation Form -->
+            <section class="donation-form-container">
+
+                <div class="donation-heading">
+
+                    <h2>Food Donation Details</h2>
+
+                    <p>
+                        Please provide accurate information
+                        about the food you want to donate.
+                    </p>
+
+                </div>
+
+                <form id="donationForm"
+                      action="http://localhost:8080/DonationService/addDonation"
+                      method="post">
+
+                    <!-- Food Information -->
+                    <div class="donation-form-section">
+
+                        <h3>🍱 Food Information</h3>
+
+                        <div class="donation-grid">
+
+                            <div class="form-group">
+
+                                <label for="foodName">Food Name</label>
+
+                                <input
+                                    type="text"
+                                    id="foodName"
+                                    name="foodName"
+                                    placeholder="Enter food name"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="foodType">Food Category</label>
+
+                                <select id="foodType" name="foodType" required>
+
+                                    <option value="">Select Category</option>
+                                    <option value="Cooked Food">Cooked Food</option>
+                                    <option value="Raw Food">Raw Food</option>
+                                    <option value="Bakery">Bakery Items</option>
+                                    <option value="Fruits">Fruits</option>
+                                    <option value="Vegetables">Vegetables</option>
+                                    <option value="Packaged Food">Packaged Food</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="quantity">Available Quantity</label>
+
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    name="quantity"
+                                    min="0.01"
+                                    step="0.01"
+                                    placeholder="Enter quantity"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="unit">Quantity Unit</label>
+
+                                <select id="unit" name="unit" required>
+
+                                    <option value="">Select Unit</option>
+                                    <option value="Plates">Plates</option>
+                                    <option value="Kg">Kilograms</option>
+                                    <option value="Grams">Grams</option>
+                                    <option value="Packets">Packets</option>
+                                    <option value="Pieces">Pieces</option>
+                                    <option value="Litres">Litres</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="description">Food Description</label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="4"
+                                placeholder="Describe the food and its condition..."
+                                required></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Food Safety -->
+                    <div class="donation-form-section">
+
+                        <h3>🛡️ Food Safety Information</h3>
+
+                        <div class="donation-grid">
+
+                            <div class="form-group">
+
+                                <label for="preparedAt">
+                                    Food Preparation Date & Time
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="preparedAt"
+                                    name="preparedAt"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="safeUntil">
+                                    Safe-Consumption Deadline
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="safeUntil"
+                                    name="safeUntil"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="storageType">
+                                Storage Method
+                            </label>
+
+                            <select id="storageType" name="storageType" required>
+
+                                <option value="">Select Storage Method</option>
+                                <option value="Refrigerated">Refrigerated</option>
+                                <option value="Hot Holding">Hot Holding</option>
+                                <option value="Room Temperature">Room Temperature</option>
+                                <option value="Frozen">Frozen</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="packagingStatus">Packaging Details</label>
+
+                            <textarea
+                                id="packagingStatus"
+                                name="packagingStatus"
+                                rows="3"
+                                placeholder="Describe how the food is packed..."
+                                required></textarea>
+
+                        </div>
+
+                        <p class="food-safety-note">
+                            Please provide truthful preparation and storage
+                            information. A stated deadline does not guarantee
+                            food safety. Food must be assessed before acceptance
+                            and distribution.
+                        </p>
+
+                    </div>
+
+                    <!-- Pickup Information -->
+                    <div class="donation-form-section">
+
+                        <h3>📍 Pickup Information</h3>
+
+                        <div class="form-group">
+
+                            <label for="address">Pickup Address</label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                placeholder="Enter complete pickup address"
+                                required></textarea>
+
+                        </div>
+
+                        <div class="donation-grid">
+
+                            <div class="form-group">
+
+                                <label for="city">City</label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    placeholder="Enter city"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="pincode">Pincode</label>
+
+                                <input
+                                    type="text"
+                                    id="pincode"
+                                    name="pincode"
+                                    maxlength="6"
+                                    pattern="[0-9]{6}"
+                                    placeholder="6-digit pincode"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="availableFrom">
+                                    Pickup Available From
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="availableFrom"
+                                    name="availableFrom"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="availableUntil">
+                                    Pickup Available Until
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="availableUntil"
+                                    name="availableUntil"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div class="donation-form-section">
+
+                        <h3>📝 Additional Information</h3>
+
+                        <div class="form-group">
+
+                            <label for="instructions">
+                                Special Instructions (Optional)
+                            </label>
+
+                            <textarea
+                                id="instructions"
+                                name="instructions"
+                                rows="3"
+                                placeholder="Any additional pickup instructions..."></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <div class="donation-form-buttons">
+
+                        <button type="reset" class="cancel-btn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="submit-donation-btn">
+                            Submit Donation
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/add-donation.js"></script>
+
+</body>
+
+</html>

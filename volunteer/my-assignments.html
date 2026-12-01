@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Assignments | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="dashboard-logo">
+            Food<span>Bridge</span>
+        </div>
+
+        <p class="sidebar-label">VOLUNTEER MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="my-assignments.html" class="selected">My Assignments</a></li>
+            <li><a href="task-details.html">Task Details</a></li>
+            <li><a href="distribution.html">Distribution Report</a></li>
+            <li><a href="my-profile.html">My Profile</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h2>My Assignments</h2>
+                <p>Manage your assigned food collection and distribution tasks.</p>
+            </div>
+
+            <div class="donor-profile">
+
+                <span id="volunteerInitials">V</span>
+
+                <div>
+                    <strong id="volunteerName">Volunteer</strong>
+                    <small>Volunteer</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+
+            <div>
+                <h2>Your Help Makes a Difference!</h2>
+
+                <p>
+                    Check your assignments and help deliver surplus food
+                    to people in need.
+                </p>
+            </div>
+
+            <div class="welcome-emoji">🤝</div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <h3 id="totalCount">0</h3>
+                <p>Total Assignments</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h3 id="pendingCount">0</h3>
+                <p>Pending Tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <h3 id="pickupCount">0</h3>
+                <p>Picked Up</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3 id="completedCount">0</h3>
+                <p>Completed</p>
+            </div>
+
+        </section>
+
+
+        <!-- Search and Filter -->
+        <section class="recent-donations">
+
+            <div class="section-title">
+                <h2>Assigned Tasks</h2>
+            </div>
+
+            <div class="assignment-filters">
+
+                <input
+                    type="text"
+                    id="searchAssignment"
+                    placeholder="Search by assignment ID, donation ID or location..."
+                >
+
+                <select id="statusFilter">
+
+                    <option value="all">All Statuses</option>
+                    <option value="ASSIGNED">Assigned</option>
+                    <option value="PICKED_UP">Picked Up</option>
+                    <option value="DISTRIBUTED">Distributed</option>
+                    <option value="COMPLETED">Completed</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Assignment Table -->
+            <div class="table-container">
+
+                <table id="assignmentTable">
+
+                    <thead>
+                        <tr>
+                            <th>Assignment ID</th>
+                            <th>Donation ID</th>
+                            <th>Pickup Date</th>
+                            <th>Pickup Time</th>
+                            <th>Pickup Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentTableBody">
+
+                        <tr>
+                            <td colspan="7">Loading assignments...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p id="noAssignments"
+                   class="empty-message"
+                   style="display:none;">
+                    No assignments found.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Reminder -->
+        <div class="assignment-note">
+
+            <strong>Food Safety Reminder:</strong>
+
+            Always check the food preparation time, safe-consumption
+            deadline, packaging, and condition before collecting food.
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>© 2026 FoodBridge. Reducing Food Waste, Spreading Hope.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/my-assignments.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Food Donation | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/edit-donation.css">
+</head>
+
+<body>
+
+    <main class="form-container">
+
+        <div class="form-header">
+            <a href="my-donations.html" class="back-link">
+                ← Back to My Donations
+            </a>
+
+            <h1>Edit Food Donation</h1>
+            <p>Update your food donation information.</p>
+        </div>
+
+        <form id="editDonationForm">
+
+            <input type="hidden" name="donationId" id="donationId">
+
+            <h3>Food Information</h3>
+
+            <label for="foodName">Food Name</label>
+            <input type="text" name="foodName" id="foodName" required>
+
+            <label for="foodType">Food Type</label>
+            <input type="text" name="foodType" id="foodType">
+
+            <label for="description">Description</label>
+            <textarea name="description" id="description"></textarea>
+
+            <label for="quantity">Quantity</label>
+            <input type="number" name="quantity" id="quantity"
+                   min="0.01" step="0.01" required>
+
+            <label for="unit">Unit</label>
+            <input type="text" name="unit" id="unit" required>
+
+
+            <h3>Food Safety Information</h3>
+
+            <label for="preparedAt">Prepared At</label>
+            <input type="datetime-local" name="preparedAt"
+                   id="preparedAt" required>
+
+            <label for="safeUntil">Safe Until</label>
+            <input type="datetime-local" name="safeUntil"
+                   id="safeUntil" required>
+
+            <label for="storageType">Storage Type</label>
+            <input type="text" name="storageType" id="storageType">
+
+            <label for="packagingStatus">Packaging Status</label>
+            <input type="text" name="packagingStatus"
+                   id="packagingStatus">
+
+
+            <h3>Pickup Information</h3>
+
+            <label for="address">Pickup Address</label>
+            <textarea name="address" id="address" required></textarea>
+
+            <label for="city">City</label>
+            <input type="text" name="city" id="city" required>
+
+            <label for="pincode">Pincode</label>
+            <input type="text" name="pincode" id="pincode" required>
+
+            <label for="availableFrom">Available From</label>
+            <input type="datetime-local" name="availableFrom"
+                   id="availableFrom" required>
+
+            <label for="availableUntil">Available Until</label>
+            <input type="datetime-local" name="availableUntil"
+                   id="availableUntil" required>
+
+            <label for="instructions">Pickup Instructions</label>
+            <textarea name="instructions" id="instructions"></textarea>
+
+
+            <div class="form-actions">
+                <button type="submit" id="updateButton">
+                    Update Donation
+                </button>
+
+                <a href="my-donations.html" class="cancel-link">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+        <button type="button" id="logoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </main>
+
+    <script src="../js/edit-donation.js"></script>
+
+</body>
+</html>

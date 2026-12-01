@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer Dashboard | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="dashboard-logo">Food<span>Bridge</span></h2>
+
+        <p class="sidebar-label">VOLUNTEER MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="dashboard.html" class="selected">
+                    🏠 Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="my-assignments.html">
+                    📋 My Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="task-details.html">
+                    📦 Task Details
+                </a>
+            </li>
+
+            <li>
+                <a href="distribution.html">
+                    🍱 Distribution Report
+                </a>
+            </li>
+
+            <li>
+                <a href="my-profile.html">
+                    👤 My Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="../login.html">
+                    🚪 Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Volunteer Dashboard</h1>
+                <p>Welcome back! Here is your volunteering activity.</p>
+            </div>
+
+            <div class="donor-profile">
+
+                <div class="profile-icon">👤</div>
+
+                <div>
+                    <strong id="volunteerName">Volunteer</strong>
+                    <small>FoodBridge Volunteer</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+
+            <div>
+
+                <h2 id="welcomeName">Hello, Volunteer! 👋</h2>
+
+                <p>
+                    Your time and effort can help reduce food waste
+                    and bring meals to people in need.
+                </p>
+
+                <a href="my-assignments.html" class="add-donation-btn">
+                    View My Assignments
+                </a>
+
+            </div>
+
+            <div class="welcome-emoji">🤝</div>
+
+        </section>
+
+
+        <!-- Availability -->
+        <section class="volunteer-availability-card">
+
+            <div>
+                <h3>Your Availability</h3>
+
+                <p>Let the NGO know whether you are available for new tasks.</p>
+            </div>
+
+            <div class="availability-control">
+
+                <span id="availabilityText">Available</span>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="availabilityToggle"
+                           checked>
+
+                    <span class="switch-slider"></span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <!-- Assigned Tasks -->
+            <div class="stat-card">
+
+                <div class="stat-icon">📋</div>
+
+                <h3>Assigned Tasks</h3>
+
+                <h2 id="assignedTasksCount">0</h2>
+
+                <p>Total assigned tasks</p>
+
+            </div>
+
+
+            <!-- Upcoming Pickups -->
+            <div class="stat-card">
+
+                <div class="stat-icon">⏳</div>
+
+                <h3>Upcoming Pickups</h3>
+
+                <h2 id="upcomingPickupsCount">0</h2>
+
+                <p>Tasks awaiting collection</p>
+
+            </div>
+
+
+            <!-- Completed Tasks -->
+            <div class="stat-card">
+
+                <div class="stat-icon">🍱</div>
+
+                <h3>Completed Tasks</h3>
+
+                <h2 id="completedTasksCount">0</h2>
+
+                <p>Successful distributions</p>
+
+            </div>
+
+
+            <!-- Food Distributed -->
+            <div class="stat-card">
+
+                <div class="stat-icon">❤️</div>
+
+                <h3>Food Distributed</h3>
+
+                <h2>—</h2>
+
+                <p>Quantity tracking not connected yet</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Upcoming Tasks -->
+        <section class="recent-donations">
+
+            <div class="volunteer-section-header">
+
+                <div>
+                    <h2 class="section-title">Upcoming Assignments</h2>
+
+                    <p>Food collection tasks assigned to you.</p>
+                </div>
+
+                <a href="my-assignments.html" class="view-link">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Assignment ID</th>
+                            <th>Donation ID</th>
+                            <th>Pickup Date</th>
+                            <th>Pickup Time</th>
+                            <th>Pickup Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="assignmentsTableBody">
+
+                        <tr>
+                            <td colspan="7">Loading assignments...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="volunteer-quick-actions">
+
+            <h2 class="section-title">Quick Actions</h2>
+
+            <div class="volunteer-action-grid">
+
+                <a href="my-assignments.html" class="volunteer-action-card">
+                    <span>📋</span>
+                    <h3>My Assignments</h3>
+                    <p>Check all your assigned tasks.</p>
+                </a>
+
+
+                <a href="task-details.html" class="volunteer-action-card">
+                    <span>📦</span>
+                    <h3>Task Details</h3>
+                    <p>View pickup and food information.</p>
+                </a>
+
+
+                <a href="distribution.html" class="volunteer-action-card">
+                    <span>🍱</span>
+                    <h3>Submit Distribution</h3>
+                    <p>Report collected and distributed food.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Reminder -->
+        <section class="ngo-safety-card">
+
+            <div class="ngo-safety-icon">ℹ️</div>
+
+            <div>
+
+                <h3>Volunteer Reminder</h3>
+
+                <p>
+                    Check the food preparation and safe-consumption
+                    information before pickup. Follow safe handling
+                    instructions, report any concerns to the NGO,
+                    and record the actual quantities collected and distributed.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+
+            <p>© 2026 FoodBridge. Reducing Food Waste, Spreading Hope.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/volunteer-dashboard.js"></script>
+
+</body>
+</html>

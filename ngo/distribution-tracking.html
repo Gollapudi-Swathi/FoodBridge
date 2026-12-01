@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribution Tracking | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/forms.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>FoodBridge</h2>
+                <p>NGO Dashboard</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="donation-requests.html">Donation Requests</a>
+                <a href="assign-volunteers.html">Assign Volunteers</a>
+                <a href="distribution-tracking.html" class="active">
+                    Distribution Tracking
+                </a>
+                <a href="profile.html">My Profile</a>
+                <a href="../login.html" id="logoutLink">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1>Distribution Tracking</h1>
+                    <p>Monitor food collection and distribution activities.</p>
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <h3>Total Collected</h3>
+                    <h2 id="totalCollected">0</h2>
+                    <p>Total food collected by volunteers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🍱</div>
+                    <h3>Total Distributed</h3>
+                    <h2 id="totalDistributed">0</h2>
+                    <p>Total food distributed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <h3>Awaiting Verification</h3>
+                    <h2 id="pendingVerification">0</h2>
+                    <p>Reports awaiting NGO review</p>
+                </div>
+
+            </section>
+
+            <!-- Distribution Reports -->
+            <section class="distribution-section">
+
+                <div class="section-header">
+                    <h2>Distribution Reports</h2>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="filter-container">
+
+                    <input
+                        type="text"
+                        id="searchDistribution"
+                        placeholder="Search by report ID or food name..."
+                    >
+
+                    <select id="distributionFilter">
+                        <option value="ALL">All Statuses</option>
+                        <option value="PENDING">Pending Verification</option>
+                        <option value="VERIFIED">Verified</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+
+                    <table id="distributionTable">
+
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Food Name</th>
+                                <th>Volunteer</th>
+                                <th>Collected</th>
+                                <th>Distributed</th>
+                                <th>Remaining</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="distributionTableBody">
+                            <!-- Reports loaded from database -->
+                        </tbody>
+
+                    </table>
+
+                    <p id="noDistribution" hidden>
+                        No distribution reports found.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Verification Modal -->
+    <div id="verificationModal" class="verification-modal" hidden>
+
+        <div class="verification-content">
+
+            <h2>Review Distribution Report</h2>
+
+            <div id="reportInformation" class="report-information"></div>
+
+            <div class="form-group">
+                <label for="verificationRemarks">NGO Remarks</label>
+
+                <textarea
+                    id="verificationRemarks"
+                    rows="4"
+                    placeholder="Enter verification remarks..."
+                ></textarea>
+            </div>
+
+            <div class="verification-buttons">
+
+                <button
+                    type="button"
+                    id="rejectReport"
+                    class="cancel-btn"
+                >
+                    Reject Report
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmVerification"
+                    class="submit-donation-btn"
+                >
+                    Verify Report
+                </button>
+
+                <button
+                    type="button"
+                    id="closeModal"
+                    class="view-report-btn"
+                >
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/distribution-tracking.js"></script>
+
+</body>
+</html>

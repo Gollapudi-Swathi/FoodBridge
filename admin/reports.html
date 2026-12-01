@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | FoodBridge</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="dashboard-logo">FoodBridge</div>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="manage-donors.html">Manage Donors</a></li>
+            <li><a href="manage-ngos.html">Manage NGOs</a></li>
+            <li><a href="manage-volunteers.html">Manage Volunteers</a></li>
+            <li><a href="manage-donations.html">Manage Donations</a></li>
+            <li><a href="verification.html">NGO Verification</a></li>
+            <li><a href="reports.html" class="selected">Reports</a></li>
+            <li><a href="../login.html">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>Monitor food donations and distribution activities.</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <!-- Summary Statistics -->
+        <section class="dashboard-stats report-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">🍱</div>
+                <h3 id="totalFoodDonations">180</h3>
+                <p>Total Donations</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚖️</div>
+                <h3 id="totalFoodCollected">450 Kg</h3>
+                <p>Food Collected</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🤝</div>
+                <h3 id="totalFoodDistributed">380 Kg</h3>
+                <p>Food Distributed</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🙋</div>
+                <h3 id="activeVolunteerCount">45</h3>
+                <p>Active Volunteers</p>
+            </div>
+
+        </section>
+
+        <!-- Donation Status Summary -->
+        <section class="report-section">
+
+            <div class="section-title">
+                <h3>Donation Status Summary</h3>
+            </div>
+
+            <div class="report-status-grid">
+
+                <div class="report-status-card">
+                    <h3 id="reportPending">25</h3>
+                    <p>Pending</p>
+                    <div class="report-progress">
+                        <div class="progress-bar pending-bar" id="pendingBar"></div>
+                    </div>
+                </div>
+
+                <div class="report-status-card">
+                    <h3 id="reportInProgress">40</h3>
+                    <p>In Progress</p>
+                    <div class="report-progress">
+                        <div class="progress-bar progress-bar-blue" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="report-status-card">
+                    <h3 id="reportCompleted">115</h3>
+                    <p>Completed</p>
+                    <div class="report-progress">
+                        <div class="progress-bar completed-bar" id="completedBar"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Food Distribution Summary -->
+        <section class="report-section">
+
+            <div class="section-title">
+                <h3>Food Distribution Summary</h3>
+            </div>
+
+            <div class="distribution-summary-grid">
+
+                <div class="distribution-summary-card">
+                    <h4>Food Collected</h4>
+                    <h2>450 Kg</h2>
+                    <p>Total recorded collection quantity</p>
+                </div>
+
+                <div class="distribution-summary-card">
+                    <h4>Food Distributed</h4>
+                    <h2>380 Kg</h2>
+                    <p>Total recorded distribution quantity</p>
+                </div>
+
+                <div class="distribution-summary-card">
+                    <h4>Remaining Food</h4>
+                    <h2>70 Kg</h2>
+                    <p>Difference between collected and distributed</p>
+                </div>
+
+            </div>
+
+            <p class="report-warning">
+                <strong>Note:</strong> These example quantities use kilograms
+                for demonstration. In the actual application, calculate totals
+                only from compatible units and verified distribution reports.
+            </p>
+
+        </section>
+
+        <!-- Donation Records -->
+        <section class="report-section">
+
+            <div class="section-title">
+                <h3>Donation Records</h3>
+            </div>
+
+            <div class="report-filter-section">
+
+                <input
+                    type="text"
+                    id="reportSearch"
+                    placeholder="Search donation ID, food or donor">
+
+                <select id="reportStatusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="picked-up">Picked Up</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <button type="button" id="printReportBtn">
+                    Print Report
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table id="reportTable">
+
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>Food Name</th>
+                            <th>Donor</th>
+                            <th>Quantity</th>
+                            <th>NGO</th>
+                            <th>Volunteer</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr data-status="completed">
+                            <td>D301</td>
+                            <td>Rice Meals</td>
+                            <td>ABC Restaurant</td>
+                            <td>25 Plates</td>
+                            <td>Helping Hands</td>
+                            <td>Ravi Kumar</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+
+                        <tr data-status="pending">
+                            <td>D302</td>
+                            <td>Fresh Vegetables</td>
+                            <td>Green Mart</td>
+                            <td>15 Kg</td>
+                            <td>Not Assigned</td>
+                            <td>Not Assigned</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr data-status="assigned">
+                            <td>D303</td>
+                            <td>Bread Packets</td>
+                            <td>Sunrise Bakery</td>
+                            <td>30 Packets</td>
+                            <td>Hope for All</td>
+                            <td>Priya Sharma</td>
+                            <td><span class="status assigned">Assigned</span></td>
+                        </tr>
+
+                        <tr data-status="picked-up">
+                            <td>D304</td>
+                            <td>Fresh Fruits</td>
+                            <td>Fresh Store</td>
+                            <td>10 Kg</td>
+                            <td>Care and Share</td>
+                            <td>Suresh Reddy</td>
+                            <td><span class="status picked-up">Picked Up</span></td>
+                        </tr>
+
+                        <tr data-status="completed">
+                            <td>D305</td>
+                            <td>Rice Bags</td>
+                            <td>Daily Needs Store</td>
+                            <td>50 Kg</td>
+                            <td>Helping Hands</td>
+                            <td>Meena Devi</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+
+                        <tr data-status="accepted">
+                            <td>D306</td>
+                            <td>Vegetable Curry</td>
+                            <td>Hotel Annapurna</td>
+                            <td>10 Kg</td>
+                            <td>Hope for All</td>
+                            <td>Not Assigned</td>
+                            <td><span class="status accepted">Accepted</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p id="noReportRecords" class="empty-message">
+                    No records found.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            FoodBridge Reports & Analytics
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/reports.js"></script>
+
+</body>
+</html>
